@@ -1,97 +1,51 @@
 # ชุมนุมสิ่งมีชีวิตรอบตัว — Animal around Me
 
-เว็บสำหรับนักเรียนส่งภาพคนละ 5 ภาพ, ดูแกลเลอรี่รวม และหน้าครูสำหรับเพิ่ม/ลบนักเรียนพร้อมตรวจสถานะการส่งงาน
+เว็บสำหรับให้นักเรียนเลือกชื่อและส่งภาพสิ่งมีชีวิตคนละ 5 ภาพ พร้อมหน้าแกลเลอรี่และหน้าครู
 
-## โครงสร้าง
+## เวอร์ชันนี้แก้อะไร
+- หน้าครูไม่ต้อง Deploy Edge Function แล้ว
+- รหัสครูเริ่มต้น `1234`
+- เพิ่ม/ลบนักเรียนผ่าน Supabase Database Function (RPC)
+- นักเรียนอัปโหลดภาพเข้า Supabase Storage โดยตรง
+- ตัวอักษร ปุ่ม ช่องเลือกชื่อ และสถานะต่าง ๆ ขยายให้ใหญ่ขึ้น
+- เพิ่มปุ่ม `เข้าสู่พื้นที่ส่งงาน` ชัดเจนสำหรับนักเรียน
+- มีข้อความแจ้งเมื่อฐานข้อมูล/สิทธิ์ยังติดตั้งไม่ครบ
 
-- Frontend: HTML/CSS/JavaScript แบบ static ใช้กับ GitHub Pages ได้
-- Database + Storage: Supabase
-- Edge Functions:
-  - `submit-image` คุมการอัปโหลดให้ไม่เกิน 5 ภาพ/คน
-  - `teacher-admin` ตรวจรหัสครูและทำคำสั่งเพิ่ม/ลบนักเรียน
+## ติดตั้ง (สำคัญมาก)
 
-> สำคัญ: ห้ามนำ Supabase secret key ไปใส่ใน `config.js` หรือ GitHub
+### 1. รัน SQL ล่าสุด
+เข้า Supabase Dashboard ของโปรเจกต์ > **SQL Editor** > **New query**
 
----
+เปิดไฟล์:
 
-## 1) สร้าง Supabase Project
+`supabase/setup.sql`
 
-1. สร้าง Project ใหม่ใน Supabase
-2. ไปที่ **SQL Editor > New query**
-3. คัดลอกไฟล์ `supabase/schema.sql` แล้ว Run
-4. SQL จะสร้าง
-   - ตาราง `students`
-   - ตาราง `submissions`
-   - RLS แบบอ่านได้อย่างเดียวจากหน้าเว็บ
-   - Storage bucket `animal-around-me` แบบ public สำหรับแสดงภาพ
+คัดลอกทั้งหมดไปวาง แล้วกด **Run** 1 ครั้ง
 
-## 2) ตั้งค่า Secret สำหรับ Edge Functions
+> ถ้าเคยรัน `schema.sql` เวอร์ชันเก่าแล้ว ก็ให้รัน `setup.sql` ใหม่นี้ซ้ำได้
 
-สร้าง secret 2 ตัวใน Supabase Edge Function Secrets:
-
-- `TEACHER_PIN` = `1234`
-- `APP_SECRET_KEY` = Secret API key ของโปรเจกต์ Supabase
-
-ห้ามใส่ `APP_SECRET_KEY` ลง GitHub เด็ดขาด
-
-## 3) Deploy Edge Functions
-
-ติดตั้ง Supabase CLI แล้ว login/link โปรเจกต์ จากนั้นในโฟลเดอร์โปรเจกต์รัน:
-
-```bash
-supabase functions deploy submit-image --no-verify-jwt
-supabase functions deploy teacher-admin --no-verify-jwt
-```
-
-หรือใช้ `supabase/config.toml` ที่ให้มา ซึ่งกำหนด `verify_jwt = false` สำหรับ 2 function นี้ไว้แล้ว
-
-## 4) ตั้งค่า Frontend
-
-เปิด `config.js` แล้วแทนค่าดังนี้:
+### 2. ตรวจ config.js
+ไฟล์นี้ใส่ค่าโปรเจกต์ไว้แล้ว:
 
 ```js
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://xxxxx.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_xxxxx",
+  SUPABASE_URL: "https://oswhiffsdwzkvwxyrbbu.supabase.co",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_oeTZYqqqKXl4W1Gk3akPxA_VQ1xgiiH",
   BUCKET_NAME: "animal-around-me"
 };
 ```
 
-ใช้ **Publishable key** เท่านั้น ไม่ใช้ Secret key
+### 3. อัปโหลดขึ้น GitHub
+อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น GitHub repository แล้วเปิด GitHub Pages
 
-## 5) เปิด GitHub Pages
-
-1. สร้าง GitHub repository
-2. อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น repo
-3. GitHub > **Settings > Pages**
-4. Source: `Deploy from a branch`
-5. Branch: `main` / `(root)`
-6. Save
-7. รอสักครู่ GitHub จะให้ URL ของเว็บ
+หลัง Deploy ถ้า browser ยังเห็นหน้าเก่า ให้กด **Ctrl+Shift+R** (Windows) หรือ **Cmd+Shift+R** (Mac) เพื่อ refresh แบบไม่ใช้ cache
 
 ## การใช้งาน
-
-### นักเรียน
-1. เข้าหน้า `ส่งผลงาน`
-2. เลือกชื่อตัวเอง
-3. แนบภาพที่ 1–5
-4. เมื่อครบ 5 ภาพ ระบบจะแสดง `ส่งครบแล้ว`
-
-### แกลเลอรี่
-หน้า `แกลเลอรี่` แสดงผลงานของทุกคนที่เริ่มส่งแล้ว สามารถกดดูภาพขนาดใหญ่ได้
-
-### ครู
-1. เข้า `หน้าครู`
-2. กรอกรหัส `1234`
-3. เพิ่มรายชื่อนักเรียนได้ทีละคนหรือหลายชื่อโดยขึ้นบรรทัดใหม่
-4. ดูสถานะ `0/5` ถึง `5/5`
-5. กรอง `ส่งครบแล้ว / ส่งบางส่วน / ยังไม่ส่ง`
-6. ลบนักเรียนได้ โดยระบบลบรูปของนักเรียนคนนั้นด้วย
+- นักเรียน: เลือกชื่อ > กด `เข้าสู่พื้นที่ส่งงาน` > ส่งภาพ 1–5
+- ครู: เปิดแท็บ `หน้าครู` > ใส่รหัส `1234`
+- หน้าครู: เพิ่มรายชื่อ, ค้นหา, กรองสถานะ, ลบนักเรียน
 
 ## หมายเหตุด้านความปลอดภัย
+Publishable key สามารถอยู่ในเว็บ GitHub Pages ได้ เพราะเป็นคีย์สำหรับ client-side และสิทธิ์ถูกคุมด้วย RLS/Policies ใน Supabase
 
-- Publishable key อยู่หน้าเว็บได้เมื่อกำหนด RLS ถูกต้อง
-- Secret key ใช้เฉพาะ Edge Functions
-- รหัสครู `1234` ถูกเก็บเป็น Secret ฝั่ง Supabase ไม่ได้เขียนค้างไว้ใน JavaScript หน้าเว็บ
-- Edge Function `submit-image` เป็น public endpoint เพื่อให้นักเรียนไม่ต้องสมัครบัญชี แต่ตรวจ student id, slot, ชนิดไฟล์, ขนาดไฟล์ และจำนวนสูงสุด 5 ภาพก่อนบันทึก
-- ถ้าจะเปิดใช้งานกับคนจำนวนมากนอกโรงเรียน แนะนำเปลี่ยนหน้าครูเป็น Supabase Auth แทน PIN อย่างเดียว
+โครงสร้างนี้เหมาะกับกิจกรรมชุมนุมที่นักเรียนไม่ต้องมีบัญชีผู้ใช้แยกคน หากต้องการระบบที่นักเรียนแต่ละคนยืนยันตัวตนจริง ควรเพิ่ม Supabase Auth ภายหลัง

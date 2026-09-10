@@ -180,3 +180,86 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted)
   .mini-stats, .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .teacher-login { padding: 24px 18px; }
 }
+
+/* ============================================================
+   v2: Larger classroom-friendly typography and controls
+   ============================================================ */
+html { font-size: 18px; }
+body { font-size: 1rem; line-height: 1.65; }
+
+.eyebrow { font-size: 0.82rem; }
+.hero-desc { font-size: 1.05rem; }
+.tab { font-size: 1rem; padding: 13px 20px; }
+.card h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); }
+.card h3, .section-head h3 { font-size: 1.28rem; }
+.section-head h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+.pill { font-size: 0.78rem; padding: 7px 12px; }
+.muted, .tips { font-size: 1rem; }
+.field-label { font-size: 1.05rem; margin-top: 20px; }
+.input {
+  min-height: 54px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+select.input { cursor: pointer; }
+.btn {
+  min-height: 50px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  border-radius: 13px;
+}
+.student-enter {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  font-size: 1.08rem;
+}
+.progress-head { font-size: 1.05rem; }
+.progress-track { height: 14px; }
+.complete-message { font-size: 1.1rem; }
+.status-badge { font-size: 0.9rem; padding: 9px 13px; }
+.upload-slot .slot-no { font-size: 1.05rem; }
+.upload-slot .slot-hint { font-size: 0.9rem; }
+.upload-plus { font-size: 40px; line-height: 1; }
+.upload-slot .done-overlay { font-size: 0.88rem; padding: 7px 11px; }
+.uploading-text { display:flex; align-items:center; gap:10px; font-size:1rem; }
+.spinner { width:20px; height:20px; border:3px solid #bbf7d0; border-top-color:#166534; border-radius:50%; animation:spin .75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.mini-stat strong, .stat-card strong { font-size: 2rem; }
+.mini-stat span, .stat-card span { font-size: 0.95rem; }
+.student-gallery-head h3 { font-size: 1.08rem; }
+.photo-count { font-size: 0.86rem; padding: 7px 10px; }
+.empty-state { font-size: 1rem; }
+.teacher-login { max-width: 700px; }
+.lock-icon { font-size: 52px; }
+.error-text { font-size: 0.98rem; line-height: 1.55; }
+.filter { font-size: 0.95rem; padding: 10px 14px; }
+th { font-size: 0.82rem; }
+td { font-size: 0.98rem; }
+.table-status { font-size: 0.86rem; padding: 7px 10px; }
+.table-empty { text-align:center; color:#647067; padding:32px !important; font-size:1rem; }
+.toast { font-size: 0.98rem; padding: 14px 17px; }
+footer { font-size: 0.92rem; }
+
+@media (max-width: 600px) {
+  html { font-size: 17px; }
+  .hero { padding: 26px 0 24px; }
+  h1 { font-size: clamp(1.8rem, 9vw, 2.35rem); }
+  .hero-en { font-size: 1.35rem; }
+  .tabs { gap: 8px; }
+  .tab { min-height: 50px; padding: 12px 16px; }
+  .card { padding: 20px; }
+  .input { min-height: 58px; }
+  .btn { min-height: 54px; }
+  .student-enter { min-height: 60px; }
+  .upload-slot, .upload-slot img { min-height: 245px; height: 245px; }
+  .upload-slot .slot-no { font-size: 1.15rem; }
+  .upload-slot .slot-hint { font-size: 1rem; }
+  .status-badge { width: fit-content; }
+  .mini-stats, .stats-grid { grid-template-columns: 1fr 1fr; }
+  .mini-stat, .stat-card { padding: 15px; }
+  .mini-stat strong, .stat-card strong { font-size: 1.8rem; }
+  .login-row .btn { width: 100%; }
+}

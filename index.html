@@ -51,6 +51,7 @@
             </select>
             <button id="refreshStudentBtn" class="btn btn-ghost" type="button">↻ รีเฟรช</button>
           </div>
+          <button id="studentEnterBtn" class="btn btn-primary student-enter" type="button">เข้าสู่พื้นที่ส่งงาน →</button>
 
           <div id="studentProgress" class="progress-panel hidden">
             <div class="progress-head">
@@ -111,7 +112,7 @@
         <h2>เข้าสู่หน้าครู</h2>
         <p class="muted">กรอกรหัสผ่านสำหรับจัดการรายชื่อนักเรียนและตรวจสอบสถานะการส่งงาน</p>
         <div class="login-row">
-          <input id="teacherPin" class="input" type="password" inputmode="numeric" maxlength="20" placeholder="รหัสผ่านครู" />
+          <input id="teacherPin" class="input" type="password" inputmode="numeric" maxlength="10" placeholder="กรอกรหัสครู 1234" />
           <button id="teacherLoginBtn" class="btn btn-primary">เข้าสู่ระบบ</button>
         </div>
         <p id="teacherLoginError" class="error-text hidden">รหัสผ่านไม่ถูกต้อง</p>

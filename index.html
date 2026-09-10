@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#166534" />
+  <title>ชุมนุมสิ่งมีชีวิตรอบตัว Animal around Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <header class="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="container hero-inner">
+      <div class="brand-mark">🌿</div>
+      <div>
+        <p class="eyebrow">SCIENCE CLUB · PHOTO COLLECTION</p>
+        <h1>ชุมนุมสิ่งมีชีวิตรอบตัว</h1>
+        <p class="hero-en">Animal around Me</p>
+        <p class="hero-desc">บันทึกสิ่งมีชีวิตที่พบรอบตัวผ่านภาพถ่ายของสมาชิกชุมนุม</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="เมนูหลัก">
+    <div class="container tabs">
+      <button class="tab active" data-page="submit">📷 ส่งผลงาน</button>
+      <button class="tab" data-page="gallery">🖼️ แกลเลอรี่</button>
+      <button class="tab" data-page="teacher">🔐 หน้าครู</button>
+    </div>
+  </nav>
+
+  <main class="container main-space">
+    <!-- STUDENT SUBMISSION -->
+    <section id="page-submit" class="page active">
+      <div class="grid-2">
+        <article class="card intro-card">
+          <span class="pill">STEP 1</span>
+          <h2>เลือกชื่อของนักเรียน</h2>
+          <p class="muted">เลือกชื่อของตนเอง จากนั้นแนบภาพสิ่งมีชีวิตให้ครบ 5 ภาพ</p>
+
+          <label class="field-label" for="studentSelect">ชื่อนักเรียน</label>
+          <div class="select-row">
+            <select id="studentSelect" class="input">
+              <option value="">— กำลังโหลดรายชื่อ —</option>
+            </select>
+            <button id="refreshStudentBtn" class="btn btn-ghost" type="button">↻ รีเฟรช</button>
+          </div>
+
+          <div id="studentProgress" class="progress-panel hidden">
+            <div class="progress-head">
+              <strong id="selectedStudentName">-</strong>
+              <span id="progressText">0/5 ภาพ</span>
+            </div>
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+            <p id="completeMessage" class="complete-message hidden">✅ ส่งครบแล้ว ขอบคุณสำหรับผลงาน!</p>
+          </div>
+        </article>
+
+        <article class="card soft-card">
+          <span class="pill pill-blue">คำแนะนำ</span>
+          <h3>ก่อนส่งภาพ</h3>
+          <ul class="tips">
+            <li>ใช้ภาพ JPG, PNG หรือ WebP</li>
+            <li>ขนาดไม่เกิน 5 MB ต่อภาพ</li>
+            <li>ส่งได้คนละ 5 ภาพ</li>
+            <li>ควรเป็นภาพที่นักเรียนถ่ายหรือเก็บข้อมูลด้วยตนเอง</li>
+          </ul>
+        </article>
+      </div>
+
+      <section id="uploadSection" class="card upload-card hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill">STEP 2</span>
+            <h2>แนบภาพผลงาน 5 ภาพ</h2>
+          </div>
+          <span id="uploadStatusBadge" class="status-badge pending">ยังไม่ครบ</span>
+        </div>
+        <div id="uploadSlots" class="upload-grid"></div>
+      </section>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="page-gallery" class="page">
+      <div class="section-head">
+        <div>
+          <span class="pill pill-blue">GALLERY</span>
+          <h2>แกลเลอรี่ผลงานนักเรียน</h2>
+          <p class="muted">รวมภาพสิ่งมีชีวิตจากสมาชิกชุมนุมทุกคน</p>
+        </div>
+        <button id="refreshGalleryBtn" class="btn btn-ghost">↻ รีเฟรช</button>
+      </div>
+
+      <div id="galleryStats" class="mini-stats"></div>
+      <div id="galleryGrid" class="gallery-grid">
+        <div class="empty-state">กำลังโหลดแกลเลอรี่...</div>
+      </div>
+    </section>
+
+    <!-- TEACHER -->
+    <section id="page-teacher" class="page">
+      <div id="teacherLogin" class="teacher-login card">
+        <div class="lock-icon">🔐</div>
+        <span class="pill">TEACHER</span>
+        <h2>เข้าสู่หน้าครู</h2>
+        <p class="muted">กรอกรหัสผ่านสำหรับจัดการรายชื่อนักเรียนและตรวจสอบสถานะการส่งงาน</p>
+        <div class="login-row">
+          <input id="teacherPin" class="input" type="password" inputmode="numeric" maxlength="20" placeholder="รหัสผ่านครู" />
+          <button id="teacherLoginBtn" class="btn btn-primary">เข้าสู่ระบบ</button>
+        </div>
+        <p id="teacherLoginError" class="error-text hidden">รหัสผ่านไม่ถูกต้อง</p>
+      </div>
+
+      <div id="teacherDashboard" class="hidden">
+        <div class="section-head">
+          <div>
+            <span class="pill">TEACHER DASHBOARD</span>
+            <h2>จัดการนักเรียนและติดตามการส่งงาน</h2>
+          </div>
+          <button id="teacherLogoutBtn" class="btn btn-ghost">ออกจากหน้าครู</button>
+        </div>
+
+        <div id="teacherStats" class="stats-grid"></div>
+
+        <div class="grid-2 teacher-grid">
+          <article class="card">
+            <h3>➕ เพิ่มนักเรียน</h3>
+            <p class="muted">เพิ่มได้ครั้งละ 1 คน หรือวางหลายชื่อโดยขึ้นบรรทัดใหม่</p>
+            <textarea id="newStudentNames" class="input textarea" rows="6" placeholder="ตัวอย่าง\nนายสมชาย ใจดี\nนางสาวสายฝน สดใส"></textarea>
+            <button id="addStudentBtn" class="btn btn-primary full">เพิ่มรายชื่อ</button>
+          </article>
+
+          <article class="card">
+            <h3>🔎 ตัวกรองสถานะ</h3>
+            <div class="filter-buttons">
+              <button class="filter active" data-filter="all">ทั้งหมด</button>
+              <button class="filter" data-filter="complete">ส่งครบแล้ว</button>
+              <button class="filter" data-filter="partial">ส่งบางส่วน</button>
+              <button class="filter" data-filter="none">ยังไม่ส่ง</button>
+            </div>
+            <label class="field-label" for="teacherSearch">ค้นหาชื่อ</label>
+            <input id="teacherSearch" class="input" placeholder="พิมพ์ชื่อนักเรียน..." />
+          </article>
+        </div>
+
+        <article class="card table-card">
+          <div class="section-head small">
+            <h3>สถานะนักเรียน</h3>
+            <button id="refreshTeacherBtn" class="btn btn-ghost">↻ รีเฟรช</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ลำดับ</th>
+                  <th>ชื่อ-สกุล</th>
+                  <th>ส่งแล้ว</th>
+                  <th>สถานะ</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">ชุมนุมสิ่งมีชีวิตรอบตัว · Animal around Me</div>
+  </footer>
+
+  <dialog id="imageDialog" class="image-dialog">
+    <button id="closeDialogBtn" class="dialog-close" aria-label="ปิด">×</button>
+    <img id="dialogImage" alt="ภาพผลงานนักเรียน" />
+    <p id="dialogCaption"></p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

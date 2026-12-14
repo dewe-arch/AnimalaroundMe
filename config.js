@@ -6,5 +6,5 @@
 window.APP_CONFIG = {
   SUPABASE_URL: "https://oswhiffsdwzkvwxyrbbu.supabase.co",
   SUPABASE_PUBLISHABLE_KEY: "sb_publishable_oeTZYqqqKXl4W1Gk3akPxA_VQ1xgiiH",
-  BUCKET_NAME: "animal-around-me"
+  BUCKET_NAME: "flower-on-land"
 };

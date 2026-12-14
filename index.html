@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#166534" />
-  <title>ชุมนุมสิ่งมีชีวิตรอบตัว Animal around Me</title>
+  <title>ชุมนุม Flower on Land</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,12 +17,12 @@
     <div class="hero-orb orb-1"></div>
     <div class="hero-orb orb-2"></div>
     <div class="container hero-inner">
-      <div class="brand-mark">🌿</div>
+      <div class="brand-mark">🌸</div>
       <div>
-        <p class="eyebrow">SCIENCE CLUB · PHOTO COLLECTION</p>
-        <h1>ชุมนุมสิ่งมีชีวิตรอบตัว</h1>
-        <p class="hero-en">Animal around Me</p>
-        <p class="hero-desc">บันทึกสิ่งมีชีวิตที่พบรอบตัวผ่านภาพถ่ายของสมาชิกชุมนุม</p>
+        <p class="eyebrow">FLOWER ON LAND · FOL</p>
+        <h1>ชุมนุม Flower on Land</h1>
+        <p class="hero-en">Flower On Land (FOL)</p>
+        <p class="hero-desc">เรียนรู้และบันทึกความงดงามของดอกไม้และพืชรอบตัวผ่านภาพถ่ายของสมาชิกชุมนุม</p>
       </div>
     </div>
   </header>
@@ -42,7 +42,7 @@
         <article class="card intro-card">
           <span class="pill">STEP 1</span>
           <h2>เลือกชื่อของนักเรียน</h2>
-          <p class="muted">เลือกชื่อของตนเอง จากนั้นแนบภาพสิ่งมีชีวิตให้ครบ 5 ภาพ</p>
+          <p class="muted">เลือกชื่อของตนเอง จากนั้นแนบภาพดอกไม้หรือพืชที่ศึกษามาให้ครบ 15 ภาพ</p>
 
           <label class="field-label" for="studentSelect">ชื่อนักเรียน</label>
           <div class="select-row">
@@ -56,7 +56,7 @@
           <div id="studentProgress" class="progress-panel hidden">
             <div class="progress-head">
               <strong id="selectedStudentName">-</strong>
-              <span id="progressText">0/5 ภาพ</span>
+              <span id="progressText">0/15 ภาพ</span>
             </div>
             <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
             <p id="completeMessage" class="complete-message hidden">✅ ส่งครบแล้ว ขอบคุณสำหรับผลงาน!</p>
@@ -69,8 +69,8 @@
           <ul class="tips">
             <li>ใช้ภาพ JPG, PNG หรือ WebP</li>
             <li>ขนาดไม่เกิน 5 MB ต่อภาพ</li>
-            <li>ส่งได้คนละ 5 ภาพ</li>
-            <li>ควรเป็นภาพที่นักเรียนถ่ายหรือเก็บข้อมูลด้วยตนเอง</li>
+            <li>ส่งได้คนละ 15 ภาพ</li>
+            <li>ควรเป็นภาพดอกไม้หรือพืชที่นักเรียนถ่ายหรือเก็บข้อมูลด้วยตนเอง</li>
           </ul>
         </article>
       </div>
@@ -79,7 +79,7 @@
         <div class="section-head">
           <div>
             <span class="pill">STEP 2</span>
-            <h2>แนบภาพผลงาน 5 ภาพ</h2>
+            <h2>แนบภาพผลงาน 15 ภาพ</h2>
           </div>
           <span id="uploadStatusBadge" class="status-badge pending">ยังไม่ครบ</span>
         </div>
@@ -93,7 +93,7 @@
         <div>
           <span class="pill pill-blue">GALLERY</span>
           <h2>แกลเลอรี่ผลงานนักเรียน</h2>
-          <p class="muted">รวมภาพสิ่งมีชีวิตจากสมาชิกชุมนุมทุกคน</p>
+          <p class="muted">รวมภาพดอกไม้และพืชจากสมาชิกชุมนุมทุกคน</p>
         </div>
         <button id="refreshGalleryBtn" class="btn btn-ghost">↻ รีเฟรช</button>
       </div>
@@ -112,7 +112,7 @@
         <h2>เข้าสู่หน้าครู</h2>
         <p class="muted">กรอกรหัสผ่านสำหรับจัดการรายชื่อนักเรียนและตรวจสอบสถานะการส่งงาน</p>
         <div class="login-row">
-          <input id="teacherPin" class="input" type="password" inputmode="numeric" maxlength="10" placeholder="กรอกรหัสครู XXXXX" />
+          <input id="teacherPin" class="input" type="password" inputmode="numeric" maxlength="10" placeholder="กรอกรหัสครู 1234" />
           <button id="teacherLoginBtn" class="btn btn-primary">เข้าสู่ระบบ</button>
         </div>
         <p id="teacherLoginError" class="error-text hidden">รหัสผ่านไม่ถูกต้อง</p>
@@ -132,7 +132,7 @@
         <div class="grid-2 teacher-grid">
           <article class="card">
             <h3>➕ เพิ่มนักเรียน</h3>
-            <p class="muted">เพิ่มได้ครั้งละ 1 คน หรือวางหลายชื่อโดยขึ้นบรรทัดใหม่</p>
+            <p class="muted">สำหรับรายชื่อชุดหลัก 25 คน ระบบเตรียมไว้ให้แล้ว หากต้องเพิ่มภายหลังสามารถพิมพ์ชื่อขึ้นบรรทัดใหม่ได้</p>
             <textarea id="newStudentNames" class="input textarea" rows="6" placeholder="ตัวอย่าง\nนายสมชาย ใจดี\nนางสาวสายฝน สดใส"></textarea>
             <button id="addStudentBtn" class="btn btn-primary full">เพิ่มรายชื่อ</button>
           </article>
@@ -160,7 +160,10 @@
               <thead>
                 <tr>
                   <th>ลำดับ</th>
+                  <th>เลขประจำตัว</th>
                   <th>ชื่อ-สกุล</th>
+                  <th>ชั้น</th>
+                  <th>เลขที่</th>
                   <th>ส่งแล้ว</th>
                   <th>สถานะ</th>
                   <th>จัดการ</th>
@@ -175,12 +178,12 @@
   </main>
 
   <footer>
-    <div class="container">ชุมนุมสิ่งมีชีวิตรอบตัว · Animal around Me</div>
+    <div class="container">ชุมนุม Flower on Land · Flower On Land (FOL)</div>
   </footer>
 
   <dialog id="imageDialog" class="image-dialog">
     <button id="closeDialogBtn" class="dialog-close" aria-label="ปิด">×</button>
-    <img id="dialogImage" alt="ภาพผลงานนักเรียน" />
+    <img id="dialogImage" alt="ภาพผลงาน Flower on Land" />
     <p id="dialogCaption"></p>
   </dialog>
 

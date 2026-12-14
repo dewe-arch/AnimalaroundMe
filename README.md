@@ -1,51 +1,35 @@
-# ชุมนุมสิ่งมีชีวิตรอบตัว — Animal around Me
+# ชุมนุม Flower on Land (FOL)
 
-เว็บสำหรับให้นักเรียนเลือกชื่อและส่งภาพสิ่งมีชีวิตคนละ 5 ภาพ พร้อมหน้าแกลเลอรี่และหน้าครู
+เว็บ GitHub Pages + Supabase สำหรับสมาชิกชุมนุม Flower On Land (FOL)
 
-## เวอร์ชันนี้แก้อะไร
-- หน้าครูไม่ต้อง Deploy Edge Function แล้ว
-- รหัสครูเริ่มต้น `1234`
-- เพิ่ม/ลบนักเรียนผ่าน Supabase Database Function (RPC)
-- นักเรียนอัปโหลดภาพเข้า Supabase Storage โดยตรง
-- ตัวอักษร ปุ่ม ช่องเลือกชื่อ และสถานะต่าง ๆ ขยายให้ใหญ่ขึ้น
-- เพิ่มปุ่ม `เข้าสู่พื้นที่ส่งงาน` ชัดเจนสำหรับนักเรียน
-- มีข้อความแจ้งเมื่อฐานข้อมูล/สิทธิ์ยังติดตั้งไม่ครบ
+## สิ่งที่เปลี่ยนในเวอร์ชันนี้
+- เปลี่ยนชื่อเว็บเป็น **ชุมนุม Flower on Land**
+- ใช้รายชื่อนักเรียนใหม่ 25 คน ภาคเรียนที่ 2 ปีการศึกษา 2569
+- แสดงเลขประจำตัว ชั้น และเลขที่ในหน้าครู
+- นักเรียนเลือกชื่อพร้อมชั้น/เลขที่ก่อนส่งภาพ
+- ล้างข้อมูลการส่งงานเดิมในฐานข้อมูลเมื่อรัน `supabase/setup.sql`
+- ใช้ Storage bucket ใหม่ชื่อ `flower-on-land` แยกจากงานเดิม
 
-## ติดตั้ง (สำคัญมาก)
+## ติดตั้ง
+1. Supabase > SQL Editor > New query
+2. เปิด `supabase/setup.sql` คัดลอกทั้งหมด แล้วกด Run
+3. ผลลัพธ์ควรเป็น `students_count=25`, `submissions_count=0`, `bucket_ok=1`, `roster_loaded=25`
+4. อัปโหลด `index.html`, `styles.css`, `app.js`, `config.js` ขึ้น GitHub ทับไฟล์เดิม
+5. รอ GitHub Pages deploy แล้วรีเฟรชหน้าเว็บ
 
-### 1. รัน SQL ล่าสุด
-เข้า Supabase Dashboard ของโปรเจกต์ > **SQL Editor** > **New query**
+รหัสหน้าครู: `1234`
 
-เปิดไฟล์:
+> หมายเหตุ: เว็บใหม่ไม่ใช้ bucket `animal-around-me` เดิมแล้ว ดังนั้นภาพเก่าจะไม่แสดงใน Flower on Land หากต้องการลบไฟล์เก่าจาก Storage แบบถาวร ให้ลบ bucket `animal-around-me` จาก Supabase Storage ภายหลังเมื่อแน่ใจว่าไม่ใช้แล้ว
 
-`supabase/setup.sql`
 
-คัดลอกทั้งหมดไปวาง แล้วกด **Run** 1 ครั้ง
+## เวอร์ชัน 15 ภาพ
+- นักเรียนส่งได้สูงสุด 15 ภาพต่อคน
+- สถานะหน้าส่งงาน/หน้าครู/แกลเลอรี่ใช้ 0/15 ถึง 15/15
+- เมื่อครบ 15 ภาพจะแสดง “ส่งครบแล้ว”
+- ก่อนใช้กับฐานข้อมูลเดิม ให้รัน `supabase/migrate-to-15.sql` หนึ่งครั้ง
 
-> ถ้าเคยรัน `schema.sql` เวอร์ชันเก่าแล้ว ก็ให้รัน `setup.sql` ใหม่นี้ซ้ำได้
-
-### 2. ตรวจ config.js
-ไฟล์นี้ใส่ค่าโปรเจกต์ไว้แล้ว:
-
-```js
-window.APP_CONFIG = {
-  SUPABASE_URL: "https://oswhiffsdwzkvwxyrbbu.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_oeTZYqqqKXl4W1Gk3akPxA_VQ1xgiiH",
-  BUCKET_NAME: "animal-around-me"
-};
-```
-
-### 3. อัปโหลดขึ้น GitHub
-อัปโหลดไฟล์ทั้งหมดในโฟลเดอร์นี้ขึ้น GitHub repository แล้วเปิด GitHub Pages
-
-หลัง Deploy ถ้า browser ยังเห็นหน้าเก่า ให้กด **Ctrl+Shift+R** (Windows) หรือ **Cmd+Shift+R** (Mac) เพื่อ refresh แบบไม่ใช้ cache
-
-## การใช้งาน
-- นักเรียน: เลือกชื่อ > กด `เข้าสู่พื้นที่ส่งงาน` > ส่งภาพ 1–5
-- ครู: เปิดแท็บ `หน้าครู` > ใส่รหัส `1234`
-- หน้าครู: เพิ่มรายชื่อ, ค้นหา, กรองสถานะ, ลบนักเรียน
-
-## หมายเหตุด้านความปลอดภัย
-Publishable key สามารถอยู่ในเว็บ GitHub Pages ได้ เพราะเป็นคีย์สำหรับ client-side และสิทธิ์ถูกคุมด้วย RLS/Policies ใน Supabase
-
-โครงสร้างนี้เหมาะกับกิจกรรมชุมนุมที่นักเรียนไม่ต้องมีบัญชีผู้ใช้แยกคน หากต้องการระบบที่นักเรียนแต่ละคนยืนยันตัวตนจริง ควรเพิ่ม Supabase Auth ภายหลัง
+### ถ้าอัปเกรดจากเว็บ Flower on Land รุ่น 5 ภาพ
+1. Supabase > SQL Editor > New query
+2. รัน `supabase/migrate-to-15.sql`
+3. อัปโหลด `index.html`, `app.js`, `styles.css`, `config.js` ชุดนี้ทับ GitHub เดิม
+4. Hard refresh หน้าเว็บ

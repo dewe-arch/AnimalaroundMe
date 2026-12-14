@@ -57,7 +57,12 @@
     imageDialog: $('imageDialog'),
     dialogImage: $('dialogImage'),
     dialogCaption: $('dialogCaption'),
-    closeDialogBtn: $('closeDialogBtn')
+    closeDialogBtn: $('closeDialogBtn'),
+    teacherImagesDialog: $('teacherImagesDialog'),
+    teacherImagesTitle: $('teacherImagesTitle'),
+    teacherImagesMeta: $('teacherImagesMeta'),
+    teacherImagesGrid: $('teacherImagesGrid'),
+    closeTeacherImagesBtn: $('closeTeacherImagesBtn')
   };
 
   function escapeHtml(value = '') {
@@ -381,12 +386,79 @@
         <td>${escapeHtml(r.class_number ?? '-')}</td>
         <td><div class="row-progress"><strong>${r.count}/${MAX_IMAGES}</strong><div class="bar"><span style="width:${Math.min(100, (r.count / MAX_IMAGES) * 100)}%"></span></div></div></td>
         <td><span class="table-status ${r.status}">${statusText[r.status]}</span></td>
-        <td><button class="btn btn-danger delete-student" data-id="${r.id}" data-name="${escapeHtml(r.name)}">ลบ</button></td>
+        <td><div class="teacher-actions"><button class="btn btn-soft manage-images" data-id="${r.id}">🖼️ จัดการภาพ</button><button class="btn btn-danger delete-student" data-id="${r.id}" data-name="${escapeHtml(r.name)}">ลบนักเรียน</button></div></td>
       </tr>`).join('');
 
+    document.querySelectorAll('.manage-images').forEach(btn => {
+      btn.addEventListener('click', () => openTeacherImages(btn.dataset.id));
+    });
     document.querySelectorAll('.delete-student').forEach(btn => {
       btn.addEventListener('click', () => deleteStudent(btn.dataset.id, btn.dataset.name));
     });
+  }
+
+  function renderTeacherImages(studentId) {
+    const student = state.students.find(s => s.id === studentId);
+    if (!student) return;
+    const rows = submissionsFor(studentId);
+    const bySlot = new Map(rows.map(r => [Number(r.slot), r]));
+    els.teacherImagesTitle.textContent = `จัดการภาพ · ${student.name}`;
+    els.teacherImagesMeta.textContent = `${student.class_room ? `ม.${student.class_room} · เลขที่ ${student.class_number ?? '-'}` : ''} · ส่งแล้ว ${rows.length}/${MAX_IMAGES} ภาพ`;
+    els.teacherImagesGrid.innerHTML = Array.from({length: MAX_IMAGES}, (_, idx) => {
+      const slot = idx + 1;
+      const row = bySlot.get(slot);
+      if (!row) return `<article class="teacher-image-card empty"><div class="teacher-image-placeholder">ภาพที่ ${slot}<br><span>ยังไม่ส่ง</span></div></article>`;
+      const url = publicUrl(row.image_path);
+      return `<article class="teacher-image-card">
+        <button type="button" class="teacher-image-preview" data-url="${url}" data-caption="${escapeHtml(student.name)} · ภาพที่ ${slot}"><img loading="lazy" src="${url}" alt="${escapeHtml(student.name)} ภาพที่ ${slot}"></button>
+        <div class="teacher-image-card-foot"><strong>ภาพที่ ${slot}</strong><button class="btn btn-danger delete-submission" data-submission-id="${row.id}" data-student-id="${studentId}" data-slot="${slot}">🗑️ ลบภาพ</button></div>
+      </article>`;
+    }).join('');
+
+    els.teacherImagesGrid.querySelectorAll('.teacher-image-preview').forEach(btn => btn.addEventListener('click', () => openImage(btn.dataset.url, btn.dataset.caption)));
+    els.teacherImagesGrid.querySelectorAll('.delete-submission').forEach(btn => btn.addEventListener('click', () => deleteTeacherImage(btn.dataset.submissionId, btn.dataset.studentId, Number(btn.dataset.slot), btn)));
+  }
+
+  function openTeacherImages(studentId) {
+    renderTeacherImages(studentId);
+    if (typeof els.teacherImagesDialog.showModal === 'function') els.teacherImagesDialog.showModal();
+  }
+
+  async function deleteTeacherImage(submissionId, studentId, slot, button) {
+    const student = state.students.find(s => s.id === studentId);
+    if (!student) return;
+    if (!confirm(`ยืนยันลบภาพที่ ${slot} ของ ${student.name} ?\nภาพจะถูกลบออกจาก Storage และฐานข้อมูลถาวร`)) return;
+    const pin = currentTeacherPin();
+    if (!pin) return showTeacherLogin();
+    const oldText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'กำลังลบ...';
+    try {
+      const { data, error } = await client.functions.invoke('teacher-delete-image', {
+        body: { pin, submission_id: submissionId }
+      });
+      if (error) throw error;
+      if (!data?.ok) throw new Error(data?.error || 'ลบภาพไม่สำเร็จ');
+      toast(`ลบภาพที่ ${slot} ของ ${student.name} แล้ว`);
+      await fetchStudentsAndSubmissions();
+      state.teacherRows = state.students.map(s => {
+        const count = submissionsFor(s.id).length;
+        return { ...s, count, status: count === 0 ? 'none' : count >= MAX_IMAGES ? 'complete' : 'partial' };
+      });
+      renderTeacherStats();
+      renderTeacherTable();
+      renderTeacherImages(studentId);
+    } catch (err) {
+      console.error(err);
+      const msg = String(err?.context?.body || err?.message || err || '');
+      if (/404|FunctionsFetchError|teacher-delete-image|Failed to send/i.test(msg)) {
+        toast('ยังไม่ได้ Deploy ฟังก์ชัน teacher-delete-image ใน Supabase กรุณาทำตาม README เวอร์ชันนี้', 'error');
+      } else {
+        toast(errorMessage(err, 'ลบภาพไม่สำเร็จ'), 'error');
+      }
+      button.disabled = false;
+      button.textContent = oldText;
+    }
   }
 
   async function addStudents() {
@@ -484,6 +556,8 @@
     renderTeacherTable();
   }));
   els.closeDialogBtn.addEventListener('click', () => els.imageDialog.close());
+  els.closeTeacherImagesBtn.addEventListener('click', () => els.teacherImagesDialog.close());
+  els.teacherImagesDialog.addEventListener('click', e => { if (e.target === els.teacherImagesDialog) els.teacherImagesDialog.close(); });
   els.imageDialog.addEventListener('click', e => { if (e.target === els.imageDialog) els.imageDialog.close(); });
 
   loadStudentList(false);
